@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>John Patrick | Photography & IT Journey</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="modeToggle">🌙</button>
+    </div>
+
+    <!-- Navigation -->
+    <div class="header-container">
+        <nav class="header-nav">
+            <ul>
+                <li><a href="#personal-info">Personal Info</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#objectives">Objectives</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-frame">
+        <img src="image/pat.jpg" alt="Profile Photo">
+    </div>
+    <h1>John Patrick Paragsa</h1>
+    <p>Freelance Photographer | BS Information Technology - 3rd Year</p>
+
+</header>
+
+<section id="personal-info">
+    <h2>Personal Information</h2>
+    <div class="card">
+        <ul>
+            <li>Name: John Patrick Paragsa</li>
+            <li>Course: Bachelor of Science in Information Technology</li>
+            <li>Year: 3rd Year</li>
+        </ul>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+            I am a passionate photographer and currently a 3rd Year Bachelor of Science in Information Technology at Madridejos Community College (MCC). I love capturing meaningful moments—especially sunsets, people, and real-life stories.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="card">
+        <ul>
+            <li>HTML & CSS (Portfolio and Web Projects)</li>
+            <li>Computer Hardware Troubleshooting</li>
+            <li>Basic Network Setup & IP Configuration</li>
+            <li>Basic Programming Logic</li>
+            <li>Photography</li>
+        </ul>
+    </div>
+</section>
+
+<section id="objectives">
+    <h2>Objectives</h2>
+    <div class="card">
+        <p>
+            To grow as a photographer and future IT professional, combining creativity and technology to build meaningful digital experiences.
+        </p>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <!-- Keep your original card -->
+    <div class="card">
+        <ul>
+            <li>Sunset Collection</li>
+            <li>Freelance Wedding Photographer</li>
+            <li>Kanto Kravings Ordering System</li>
+            <li>Campus Event Documentation</li>
+            <li>Basic (Portfolio and Web Projects) </li>
+        </ul>
+    </div>
+
+    <!-- NEW: Project Photos -->
+    <div class="projects-container">
+
+        <div class="project-card">
+            <img src="image/sunset2.jpg" alt="Sunset Collection">
+        </div>
+
+        <div class="project-card">
+            <img src="image/weding.jpg" alt="Wedding Events">
+        </div>
+
+        <div class="project-card">
+            <img src="image/kanto.jpg" alt="Kanto Kravings">
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="contact">
+    <h2>Contacts</h2>
+    <div class="card">
+        <p>Email: <a href="mailto:paragsajohnpatrick8@gmail.com">paragsajohnpatrick8@gmail.com</a></p>
+        <p>Facebook: John Patrick Paragsa</p>
+        <p>Instagram: kuya_patwek</p>
+        <p>Location: Bantayan Island , Cebu ,Philippines</p>
+        
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 John Patrick Paragsa | Portfolio</p>
+</footer>
+
+<script>
+    const toggleBtn = document.getElementById("modeToggle");
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".header-nav a");
+
+    // 🌙 Dark / Light Mode
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("light-mode");
+        toggleBtn.textContent =
+            document.body.classList.contains("light-mode") ? "☀" : "🌙";
+    });
+
+    // 🔥 Highlight nav while scrolling
+    window.addEventListener("scroll", () => {
+        let current = "";
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            const sectionHeight = section.clientHeight;
+
+            if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                current = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+                link.classList.add("active");
+            }
+        });
+    });
+
+    // Highlight instantly when clicked
+    navLinks.forEach(link => {
+        link.addEventListener("click", function () {
+            navLinks.forEach(nav => nav.classList.remove("active"));
+            this.classList.add("active");
+        });
+    });
+</script>
+
+</body>
+</html>
